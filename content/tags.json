@@ -4,5 +4,6 @@
   {"id": "customer-experience", "name": "Customer Experience", "slug": "customer-experience"},
   {"id": "ai", "name": "AI", "slug": "ai"},
   {"id": "vendor-advisory", "name": "Vendor Advisory", "slug": "vendor-advisory"},
-  {"id": "analyst-relations", "name": "Analyst Relations", "slug": "analyst-relations"}
+  {"id": "analyst-relations", "name": "Analyst Relations", "slug": "analyst-relations"},
+  {"id": "insider-insights", "name": "Insider Insights", "slug": "insider-insights"}
 ]
