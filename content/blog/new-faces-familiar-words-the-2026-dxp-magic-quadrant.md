@@ -28,7 +28,7 @@ The 2026 quadrant looks quite different from 2025:
 
 That's half the field (pardon the pun) changing quadrant in under two years.
 
-![The eight vendors that changed placement between the 2025 and 2026 DXP Magic Quadrants: Liferay and Contentful moved from Niche Player to Leader; Contentstack and Sitecore from Visionary to Leader; Acquia from Leader to Challenger; Uniform from Visionary to Niche Player; HCLSoftware and OpenText from Challenger to Niche Player.](/blog/2026-dxp-magic-quadrant/movers.svg)
+![Quadrant-style chart of the eight vendors that changed placement between the 2025 and 2026 DXP Magic Quadrants: Liferay and Contentful moved from Niche Player to Leader; Contentstack and Sitecore from Visionary to Leader; Acquia from Leader to Challenger; Uniform from Visionary to Niche Player; HCLSoftware and OpenText from Challenger to Niche Player.](/blog/2026-dxp-magic-quadrant/movers-quadrant.svg)
 
 *Chart created by Martech Insiders based on Gartner research. Source: Gartner, Inc., Magic Quadrant for Digital Experience Platforms, 23 November 2026.*
 
