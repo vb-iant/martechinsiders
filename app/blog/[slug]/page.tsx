@@ -163,7 +163,34 @@ export default async function BlogPostPage({
                 ),
               em: (props) => <em className="text-void" {...props} />,
               hr: () => <hr className="my-10 border-hairline" />,
-              p: (props) => <p className="my-4 leading-[1.75] text-muted" {...props} />,
+              // A paragraph holding only an image renders as a figure; the
+              // image's markdown title ("…" after the URL) becomes a small
+              // figcaption, e.g. a chart's source credit.
+              p: ({ node, ...props }) => {
+                const kids = node?.children.filter(
+                  (c) => !(c.type === "text" && !c.value.trim()),
+                );
+                const only = kids?.length === 1 ? kids[0] : undefined;
+                if (only?.type === "element" && only.tagName === "img") {
+                  const { src, alt, title } = only.properties as {
+                    src?: string;
+                    alt?: string;
+                    title?: string;
+                  };
+                  return (
+                    <figure className="my-10">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={src} alt={alt ?? ""} className="h-auto w-full" />
+                      {title && (
+                        <figcaption className="mt-3 font-mono text-[0.72rem] leading-snug tracking-wide text-muted">
+                          {title}
+                        </figcaption>
+                      )}
+                    </figure>
+                  );
+                }
+                return <p className="my-4 leading-[1.75] text-muted" {...props} />;
+              },
               a: (props) => <a className="text-cobalt hover:underline" {...props} />,
               ul: (props) => (
                 <ul className="my-4 list-disc space-y-2 pl-6 leading-[1.75] text-muted marker:text-accent" {...props} />
