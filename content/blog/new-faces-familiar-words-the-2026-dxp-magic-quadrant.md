@@ -1,5 +1,5 @@
 ---
-title: "New Faces, Familiar Words. The 2026 DXP Magic Quadrant"
+title: "New Faces, Familiar Words. The 2026 DXP Magic Quadrant™"
 slug: "new-faces-familiar-words-the-2026-dxp-magic-quadrant"
 date: "2026-12-01"
 author: "john-field"
@@ -12,7 +12,7 @@ excerpt: "Half the vendors in Gartner's 2026 Magic Quadrant for Digital Experien
 
 ---
 
-Gartner published its Magic Quadrant for Digital Experience Platforms on 23 November. I co-wrote the previous edition, published in January 2025, with Irina, Varsha and Mike, so I read the new one with more than passing interest.
+Gartner® published its Magic Quadrant™ for Digital Experience Platforms on 23 November. I co-wrote the previous edition, published in January 2025, with Irina, Varsha and Mike, so I read the new one with more than passing interest.
 
 The team behind it has changed a lot. I moved on, Irina isn't an author this time. Mike and Varsha remain, and Chad Storlie, James McCormick and Brad Jashinsky have joined them from the GML side of Gartner. With three new authors out of five, I expected a fresh take. What I found was a strong sense of déjà vu. This led me to go through both reports line by line, comparing every vendor's strengths and cautions and the Market Overview. Here's what I found.
 
@@ -27,6 +27,10 @@ The 2026 quadrant looks quite different from 2025:
 - **HCLSoftware and OpenText** fell from Challenger to Niche Player.
 
 That's half the field (pardon the pun) changing quadrant in under two years.
+
+![The eight vendors that changed placement between the 2025 and 2026 DXP Magic Quadrants: Liferay and Contentful moved from Niche Player to Leader; Contentstack and Sitecore from Visionary to Leader; Acquia from Leader to Challenger; Uniform from Visionary to Niche Player; HCLSoftware and OpenText from Challenger to Niche Player.](/blog/2026-dxp-magic-quadrant/movers.svg)
+
+*Chart created by Martech Insiders based on Gartner research. Source: Gartner, Inc., Magic Quadrant for Digital Experience Platforms, 23 November 2026.*
 
 You might expect the explanations to have changed just as much. They haven't. There are 90 strengths and cautions in the 2026 report (15 vendors with three of each). By my count, roughly half make essentially the same point as in 2025, sometimes reworded and sometimes barely touched. However, about 40% are genuinely new.
 
@@ -46,7 +50,11 @@ In 2025, Ability to Execute had four criteria weighted High: product or service,
 
 On the Completeness of Vision axis, market understanding fell from High to Low. Geographic strategy, marketing strategy and offering strategy all dropped to Medium. **Sales strategy rose from Medium to High** and is now the only High criterion on that axis.
 
-Put simply, in this methodology a DXP vendor's ability to sell now counts for more than the experience of the customers who have already bought, maybe that is where the GML ownership comes into its own? Or maybe there is a struggle with the data they are provided (in part) from [Gartner Peer Insights](https://www.gartner.com/reviews/market/digital-experience-platforms). **Two of the new Leaders rest on very few reviews.** Liferay and Contentful both moved from Niche Player to Leader on 3 and 4 reviews in the last 12 months.
+![How selected evaluation criteria weightings changed from 2025 to 2026. Ability to Execute: product or service stayed High; customer experience fell from High to Low; market responsiveness and marketing execution went from High to not rated; sales execution and pricing stayed Medium. Completeness of Vision: sales strategy rose from Medium to High; market understanding fell from High to Low; geographic, marketing and offering strategy fell from High to Medium.](/blog/2026-dxp-magic-quadrant/weightings.svg)
+
+*Chart created by Martech Insiders based on Gartner research. Source: Gartner, Inc., Magic Quadrant for Digital Experience Platforms, 23 November 2026.*
+
+Put simply, in this methodology a DXP vendor's ability to sell now counts for more than the experience of the customers who have already bought, maybe that is where the GML ownership comes into its own? Or maybe there is a struggle with the data they are provided (in part) from [Gartner Peer Insights™](https://www.gartner.com/reviews/market/digital-experience-platforms). **Two of the new Leaders rest on very few reviews.** Liferay and Contentful both moved from Niche Player to Leader on 3 and 4 reviews in the last 12 months.
 
 There is an irony here. The report's market definition describes DXPs as tools that boost customer retention and deliver seamless experiences. Yet the vendors' own customer experience is now one of the lightest-weighted things being measured.
 
@@ -89,3 +97,7 @@ You can download the report for free via the following vendors:
 - [Magnolia](https://www.magnolia-cms.com/library/analyst-reports/gartner-magic-quadrant-for-digital-experience-platforms.html)
 - [Optimizely](https://www.optimizely.com/field-notes/guides/gartner-magic-quadrant-for-digital-experience-platforms)
 - [Sitecore](https://www.sitecore.com/solutions/analyst-reports/gartner-magic-quadrant-for-digital-experience-platforms)
+
+---
+
+*GARTNER is a registered trademark and service mark, and MAGIC QUADRANT and PEER INSIGHTS are registered trademarks of Gartner, Inc. and/or its affiliates in the U.S. and internationally. This post is independent commentary and is not endorsed by Gartner.*
