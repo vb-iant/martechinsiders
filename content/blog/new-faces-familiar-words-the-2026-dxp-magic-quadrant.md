@@ -28,7 +28,7 @@ The 2026 quadrant looks quite different from 2025:
 
 That's half the field (pardon the pun) changing quadrant in under two years.
 
-![Flow chart of each vendor's quadrant in 2025 and 2026. Unchanged: Optimizely and Adobe (Leaders); Kentico, Pimcore and Squiz (Niche Players). Moved up: Contentstack and Sitecore from Visionary to Leader; Liferay and Contentful from Niche Player to Leader; Progress Software from Niche Player to Challenger. Moved across: Magnolia from Visionary to Challenger. Moved down: Acquia from Leader to Challenger; HCLSoftware and OpenText from Challenger to Niche Player; Uniform from Visionary to Niche Player. No vendors are Visionaries in 2026.](/blog/2026-dxp-magic-quadrant/movers-flow.svg)
+![Flow chart of each vendor's quadrant in 2025 and 2026. Unchanged: Optimizely and Adobe (Leaders); Kentico, Pimcore and Squiz (Niche Players). Moved up: Contentstack and Sitecore from Visionary to Leader; Liferay and Contentful from Niche Player to Leader; Progress Software from Niche Player to Challenger. Moved across: Magnolia from Visionary to Challenger. Moved down: Acquia from Leader to Challenger; HCLSoftware and OpenText from Challenger to Niche Player; Uniform from Visionary to Niche Player. No vendors are Visionaries in 2026. Builder.io and CoreMedia, both Niche Players in 2025, left the report.](/blog/2026-dxp-magic-quadrant/movers-flow.svg)
 
 *Chart created by Martech Insiders based on Gartner research. Source: Gartner, Inc., Magic Quadrant for Digital Experience Platforms, 23 November 2026.*
 
