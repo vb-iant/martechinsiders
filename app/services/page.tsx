@@ -35,6 +35,7 @@ type Service = {
   list: ListItem[];
   outro: string;
   cta: { href: string; label: string };
+  callout?: { tag: string; title: string; text: string; cta: { href: string; label: string } };
 };
 
 const services: Service[] = [
@@ -105,8 +106,14 @@ const services: Service[] = [
       },
     ],
     outro:
-      "Vendor engagements run on Insider Credits, so you can spend on what you need from quarter to quarter. Vendors relevant to our coverage can also book a complimentary quarterly briefing.",
+      "Vendor engagements run on Insider Credits, so you can spend on what you need from quarter to quarter.",
     cta: { href: "/contact", label: "Let’s get started →" },
+    callout: {
+      tag: "[ free for vendors ]",
+      title: "Book a free quarterly briefing",
+      text: "We\u2019re always glad to hear from vendors. Your briefings keep our research and our advice to buyers current, so if you\u2019re relevant to our coverage, we offer a free briefing every quarter.",
+      cta: { href: "/contact", label: "Book your briefing \u2192" },
+    },
   },
 ];
 
@@ -120,7 +127,7 @@ export default function ServicesPage() {
         <div>
           <Eyebrow>[ services ]</Eyebrow>
           <h1 className="font-display text-[2.3rem] font-semibold leading-[1.16] tracking-tight sm:text-[2.8rem] lg:text-[3.4rem]">
-            How the Martech Insiders help
+            How we help
           </h1>
         </div>
         <div>
@@ -151,7 +158,7 @@ export default function ServicesPage() {
       {/* SERVICES */}
       {services.map((s) => (
         <section key={s.id} id={s.id} className="scroll-mt-24 border-t border-hairline">
-          <div className="mx-auto grid max-w-[1180px] grid-cols-1 gap-12 px-8 py-24 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
+          <div className={`mx-auto grid max-w-[1180px] grid-cols-1 gap-12 px-8 pt-24 md:grid-cols-[1.1fr_0.9fr] md:gap-16 ${s.callout ? "pb-14" : "pb-24"}`}>
             <div>
               <Eyebrow>{s.eyebrow}</Eyebrow>
               <h2 className="mb-6 font-display text-[1.8rem] font-semibold sm:text-[2.1rem]">{s.title}</h2>
@@ -196,6 +203,22 @@ export default function ServicesPage() {
               </a>
             </div>
           </div>
+          {s.callout && (
+            <div className="mx-auto max-w-[1180px] px-8 pb-24">
+              <div className="grid grid-cols-1 items-center gap-8 border-[1.5px] border-accent p-8 sm:p-10 md:grid-cols-[1fr_auto] md:gap-12">
+                <div>
+                  <Eyebrow>{s.callout.tag}</Eyebrow>
+                  <h3 className="mb-3 font-display text-[1.5rem] font-semibold leading-snug">
+                    {s.callout.title}
+                  </h3>
+                  <p className="max-w-[62ch] text-[1.03rem] text-muted">{s.callout.text}</p>
+                </div>
+                <a href={s.callout.cta.href} className={`${BUTTON} justify-self-start whitespace-nowrap`}>
+                  {s.callout.cta.label}
+                </a>
+              </div>
+            </div>
+          )}
         </section>
       ))}
 
