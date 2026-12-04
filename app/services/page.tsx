@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     description:
       "Market research, client services for martech buyers, and vendor advisory, from a team that has been the analyst, the vendor, and the buyer.",
     path: "/services",
-    image: "/opengraph-image",
+    image: "/services/opengraph-image",
   }),
   // Hidden until approved: unlinked from nav and kept out of search results.
   // Remove this when the page is signed off and linked from the header.
@@ -111,7 +111,7 @@ const services: Service[] = [
     callout: {
       tag: "[ free for vendors ]",
       title: "Book a free quarterly briefing",
-      text: "We\u2019re always glad to hear from vendors. Your briefings keep our research and our advice to buyers current, so if you\u2019re relevant to our coverage, we offer a free briefing every quarter.",
+      text: "We\u2019re always happy to hear from vendors. Your briefings keep our research and our advice to buyers current, so if you\u2019re relevant to our coverage, we offer a free briefing every quarter.",
       cta: { href: "/contact", label: "Book your briefing \u2192" },
     },
   },
