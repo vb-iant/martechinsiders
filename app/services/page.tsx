@@ -12,9 +12,6 @@ export const metadata: Metadata = {
     path: "/services",
     image: "/services/opengraph-image",
   }),
-  // Hidden until approved: unlinked from nav and kept out of search results.
-  // Remove this when the page is signed off and linked from the header.
-  robots: { index: false, follow: false },
 };
 
 const TAG = "font-mono text-[0.82rem] tracking-wide text-accent inline-block mb-5";

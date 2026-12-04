@@ -149,10 +149,10 @@ export default function Home() {
             ))}
           </div>
           <a
-            href="/contact"
+            href="/services"
             className="mt-11 inline-block bg-void px-[26px] py-4 font-mono text-[0.88rem] tracking-wide text-paper transition-colors hover:bg-accent"
           >
-            Get in touch
+            Read more
           </a>
         </div>
       </section>

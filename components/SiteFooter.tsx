@@ -1,15 +1,19 @@
 import { CookiePreferencesLink } from "@/components/CookiePreferencesLink";
+import { MiLogo } from "@/components/MiLogo";
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-[#2a2d33] bg-void py-[72px] text-paper">
       <div className="mx-auto grid max-w-[1180px] grid-cols-1 gap-16 px-8 md:grid-cols-[1.3fr_1fr]">
-        <div>
-          <h3 className="mb-4 font-display text-[1.2rem] font-bold">Martech Insiders™</h3>
-          <p className="max-w-[44ch] text-[1.02rem] text-[#b8bbc0]">
-            Martech Insiders helps marketing technology buyers and vendors make better decisions through experienced,
-            independent advice from practitioners who have spent decades inside the category.
-          </p>
+        <div className="flex items-start gap-6">
+          <MiLogo className="h-14 w-14 shrink-0 sm:h-16 sm:w-16" />
+          <div>
+            <h3 className="mb-4 font-display text-[1.2rem] font-bold">Martech Insiders™</h3>
+            <p className="max-w-[44ch] text-[1.02rem] text-[#b8bbc0]">
+              Martech Insiders helps marketing technology buyers and vendors make better decisions through experienced,
+              independent advice from practitioners who have spent decades inside the category.
+            </p>
+          </div>
         </div>
         <div>
           <h3 className="mb-4 font-display text-[1.05rem] font-bold">Get in touch</h3>
