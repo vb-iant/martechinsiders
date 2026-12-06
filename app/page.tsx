@@ -19,7 +19,7 @@ const services = [
     ],
   },
   {
-    title: "Client Services",
+    title: "Client services",
     paragraphs: [
       "Multiple CMO surveys tell us technology can swallow up 20–30% of a marketing budget — a fixed cost that eats into campaigns, events, and paid ads.",
       "Getting that spend right, and proving its return, is critical — and that's exactly where we help.",
@@ -76,7 +76,7 @@ export default function Home() {
       <section className="border-t border-hairline">
         <div className="mx-auto max-w-[1180px] px-8 py-24">
           <Eyebrow>[ services ]</Eyebrow>
-          <h2 className="font-display text-[1.8rem] font-semibold sm:text-[2.1rem]">How We Help</h2>
+          <h2 className="font-display text-[1.8rem] font-semibold sm:text-[2.1rem]">How we help</h2>
           <div className="mt-12 grid grid-cols-1 gap-9 md:grid-cols-3">
             {services.map((s) => (
               <div key={s.title} className="border-t-[3px] border-accent pt-6">

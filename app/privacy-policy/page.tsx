@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Privacy Policy | Martech Insiders",
+  title: "Privacy policy | Martech Insiders",
   description: "How Martech Insiders collects, uses and protects your personal data.",
   path: "/privacy-policy",
   image: "/opengraph-image",
@@ -25,7 +25,7 @@ export default function PrivacyPolicy() {
       <section className="mx-auto max-w-[820px] px-8 py-24">
         <Eyebrow>[ legal ]</Eyebrow>
         <h1 className="font-display text-[2.1rem] font-semibold leading-[1.16] tracking-tight sm:text-[2.5rem]">
-          Privacy Policy
+          Privacy policy
         </h1>
 
         <p className="mt-10 text-[1.05rem] text-muted">
@@ -68,7 +68,7 @@ export default function PrivacyPolicy() {
           <li>Please contact us, if you wish to make a request.</li>
         </ul>
 
-        <h2 className="mt-16 mb-5 font-display text-[1.3rem] font-semibold">Contact Details</h2>
+        <h2 className="mt-16 mb-5 font-display text-[1.3rem] font-semibold">Contact details</h2>
         <p className="mb-4 text-[1.05rem] text-muted">
           Rockstar CMO Ltd, 49 Greek Street, London, W1D 4EG or use our{" "}
           <a href="/contact" className="text-cobalt hover:underline">

@@ -62,7 +62,7 @@ export function SiteFooter() {
             FAQ
           </a>
           <a href="/privacy-policy" className="text-accent">
-            Privacy Policy
+            Privacy policy
           </a>
           <CookiePreferencesLink />
           {/* Stand-in until there are enough pages to justify a footer nav. */}

@@ -79,7 +79,7 @@ export function CookieConsent() {
           We use cookies for site analytics. Reject and we&apos;ll skip them — you can change your mind any
           time from the footer. See our{" "}
           <a href="/privacy-policy" className="text-cobalt hover:underline">
-            Privacy Policy
+            Privacy policy
           </a>
           .
         </p>

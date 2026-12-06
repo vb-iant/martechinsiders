@@ -87,7 +87,7 @@ export default function AboutPage() {
       </section>
 
       {/* INSIDER CIRCLE — advisors & partners */}
-      <InsiderCircle />
+      <InsiderCircle extended />
 
       {/* CONTACT */}
       <LetsTalk
