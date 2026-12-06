@@ -8,6 +8,7 @@ import Link from "next/link";
 import { getAuthorBySlug, getPostsByAuthor } from "@/lib/blog/local-authors";
 import { AuthorAvatar } from "@/components/blog/AuthorAvatar";
 import { formatPostDate } from "@/lib/blog/format-date";
+import { ReadMore } from "@/components/blog/ReadMore";
 
 type Column = { slug: string; label: string; standfirst: string; border: string };
 
@@ -70,6 +71,7 @@ export function InsiderViews({ perAuthor = 1 }: { perAuthor?: number }) {
                     {post.excerpt && (
                       <p className="mt-3 text-[1.02rem] leading-relaxed text-muted">{post.excerpt}</p>
                     )}
+                    <ReadMore slug={post.slug} title={post.title} className="mt-4" />
                   </li>
                 ))}
               </ul>

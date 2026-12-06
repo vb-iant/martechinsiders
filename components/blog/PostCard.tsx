@@ -15,6 +15,7 @@ import { formatPostDate } from "@/lib/blog/format-date";
 import type { PostSummary } from "@/lib/storage/schema";
 import { getPrimaryTag, accentIndexForTag } from "@/lib/blog/local-tags";
 import { AuthorByline } from "@/components/blog/AuthorByline";
+import { ReadMore } from "@/components/blog/ReadMore";
 
 const ACCENT = [
   { border: "border-t-accent", pill: "border-accent text-accent hover:bg-accent hover:text-paper" },
@@ -28,11 +29,11 @@ export function PostCard({ post, index }: { post: PostSummary; index: number }) 
   const tagAccent = ACCENT[accentIndexForTag(primaryTag?.slug) % ACCENT.length];
 
   return (
-    <div className={`border-t-4 pt-6 ${accent.border}`}>
+    <div className={`flex flex-col border-t-4 pt-6 ${accent.border}`}>
       {primaryTag && (
         <Link
           href={`/blog?tag=${primaryTag.slug}`}
-          className={`mb-4 inline-block border-[1.5px] px-3 py-1 font-mono text-[0.7rem] uppercase tracking-wide transition-colors ${tagAccent.pill}`}
+          className={`mb-4 inline-block self-start border-[1.5px] px-3 py-1 font-mono text-[0.7rem] uppercase tracking-wide transition-colors ${tagAccent.pill}`}
         >
           {primaryTag.name}
         </Link>
@@ -45,8 +46,11 @@ export function PostCard({ post, index }: { post: PostSummary; index: number }) 
       {post.excerpt && (
         <p className="mb-4 font-manrope text-[0.95rem] leading-relaxed text-muted">{post.excerpt}</p>
       )}
-      <div className="font-mono text-[0.76rem] text-muted">
-        <AuthorByline author={post.author} /> · {formatPostDate(post.date)}
+      <div className="mt-auto">
+        <div className="font-mono text-[0.76rem] text-muted">
+          <AuthorByline author={post.author} /> · {formatPostDate(post.date)}
+        </div>
+        <ReadMore slug={post.slug} title={post.title} className="mt-4" />
       </div>
     </div>
   );

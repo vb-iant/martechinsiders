@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { getLocalPosts } from "@/lib/blog/local-content";
 import { AuthorByline } from "@/components/blog/AuthorByline";
+import { ReadMore } from "@/components/blog/ReadMore";
 
 const BORDER = ["border-t-accent", "border-t-cobalt", "border-t-void"];
 
@@ -32,8 +33,11 @@ export function LatestInsights({ count = 3 }: { count?: number }) {
               {post.excerpt && (
                 <p className="mb-5 text-[1.02rem] leading-relaxed text-muted">{post.excerpt}</p>
               )}
-              <div className="mt-auto font-mono text-[0.78rem] text-muted">
-                <AuthorByline author={post.author} />
+              <div className="mt-auto">
+                <div className="font-mono text-[0.78rem] text-muted">
+                  <AuthorByline author={post.author} />
+                </div>
+                <ReadMore slug={post.slug} title={post.title} className="mt-4" />
               </div>
             </div>
           ))}

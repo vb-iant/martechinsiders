@@ -13,6 +13,7 @@ import { formatPostDate } from "@/lib/blog/format-date";
 import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ReadMore } from "@/components/blog/ReadMore";
 import {
   getAuthorBySlug,
   getPostsByAuthor,
@@ -100,6 +101,7 @@ export default async function AuthorArchivePage({
                 </Link>
               </h3>
               <div className="font-mono text-[0.78rem] text-muted">{formatPostDate(post.date)}</div>
+              <ReadMore slug={post.slug} title={post.title} className="mt-3" />
             </li>
           ))}
         </ul>
