@@ -26,7 +26,7 @@ const COLUMNS: Column[] = [
   },
 ];
 
-export function InsiderViews({ perAuthor = 2 }: { perAuthor?: number }) {
+export function InsiderViews({ perAuthor = 1 }: { perAuthor?: number }) {
   const columns = COLUMNS.map((c) => ({
     ...c,
     author: getAuthorBySlug(c.slug),
@@ -55,9 +55,9 @@ export function InsiderViews({ perAuthor = 2 }: { perAuthor?: number }) {
                 </div>
               </div>
               <p className="mb-6 text-[1.02rem] text-muted">{c.standfirst}</p>
-              <ul className="border-t border-hairline">
+              <ul className="flex flex-1 flex-col border-t border-hairline">
                 {c.posts.map((post) => (
-                  <li key={post.slug} className="border-b border-hairline py-5">
+                  <li key={post.slug} className="flex-1 border-b border-hairline py-6">
                     <span className="mb-1.5 block font-mono text-[0.74rem] tracking-wide text-muted">
                       {formatPostDate(post.date)}
                     </span>
@@ -67,6 +67,9 @@ export function InsiderViews({ perAuthor = 2 }: { perAuthor?: number }) {
                     >
                       {post.title}
                     </Link>
+                    {post.excerpt && (
+                      <p className="mt-3 text-[1.02rem] leading-relaxed text-muted">{post.excerpt}</p>
+                    )}
                   </li>
                 ))}
               </ul>
