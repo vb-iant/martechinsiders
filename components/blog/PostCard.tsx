@@ -28,29 +28,35 @@ export function PostCard({ post, index }: { post: PostSummary; index: number }) 
   const accent = ACCENT[index % ACCENT.length];
   const tagAccent = ACCENT[accentIndexForTag(primaryTag?.slug) % ACCENT.length];
 
+  // Each card spans five rows of its parent grid (tag, title, byline,
+  // excerpt, read more) and shares them via subgrid, so bylines and Read more
+  // links line up across a row whatever the title and excerpt lengths. The
+  // parent grid needs `md:grid-cols-3` (or similar); the card sets its own
+  // row gap, and the parent must have no row gap of its own (a parent gap-y
+  // would be split into the shared rows); the card's mb-14 spaces rows of cards.
   return (
-    <div className={`flex flex-col border-t-4 pt-6 ${accent.border}`}>
-      {primaryTag && (
-        <Link
-          href={`/blog?tag=${primaryTag.slug}`}
-          className={`mb-4 inline-block self-start border-[1.5px] px-3 py-1 font-mono text-[0.7rem] uppercase tracking-wide transition-colors ${tagAccent.pill}`}
-        >
-          {primaryTag.name}
-        </Link>
-      )}
-      <h2 className="mb-2 font-display text-[1.15rem] font-semibold leading-snug">
+    <div className={`row-span-5 mb-14 grid grid-rows-subgrid gap-y-0 border-t-4 pt-6 ${accent.border}`}>
+      <div>
+        {primaryTag && (
+          <Link
+            href={`/blog?tag=${primaryTag.slug}`}
+            className={`mb-4 inline-block border-[1.5px] px-3 py-1 font-mono text-[0.7rem] uppercase tracking-wide transition-colors ${tagAccent.pill}`}
+          >
+            {primaryTag.name}
+          </Link>
+        )}
+      </div>
+      <h2 className="mb-3 font-display text-[1.15rem] font-semibold leading-snug">
         <Link href={`/blog/${post.slug}`} className="hover:text-cobalt">
           {post.title}
         </Link>
       </h2>
-      {post.excerpt && (
-        <p className="mb-4 font-manrope text-[0.95rem] leading-relaxed text-muted">{post.excerpt}</p>
-      )}
-      <div className="mt-auto">
-        <div className="font-mono text-[0.76rem] text-muted">
-          <AuthorByline author={post.author} /> · {formatPostDate(post.date)}
-        </div>
-        <ReadMore slug={post.slug} title={post.title} className="mt-4" />
+      <div className="mb-4 font-mono text-[0.76rem] text-muted">
+        <AuthorByline author={post.author} /> · {formatPostDate(post.date)}
+      </div>
+      <p className="mb-4 font-manrope text-[0.95rem] leading-relaxed text-muted">{post.excerpt}</p>
+      <div>
+        <ReadMore slug={post.slug} title={post.title} />
       </div>
     </div>
   );

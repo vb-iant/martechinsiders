@@ -101,6 +101,9 @@ export default async function AuthorArchivePage({
                 </Link>
               </h3>
               <div className="font-mono text-[0.78rem] text-muted">{formatPostDate(post.date)}</div>
+              {post.excerpt && (
+                <p className="mt-3 text-[1.02rem] leading-relaxed text-muted">{post.excerpt}</p>
+              )}
               <ReadMore slug={post.slug} title={post.title} className="mt-3" />
             </li>
           ))}

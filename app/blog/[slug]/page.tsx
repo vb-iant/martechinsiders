@@ -231,7 +231,7 @@ export default async function BlogPostPage({
             <h2 className="mb-14 font-display text-[1.8rem] font-semibold sm:text-[2.1rem]">
               More from the blog
             </h2>
-            <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-3">
+            <div className="-mb-14 grid grid-cols-1 gap-x-10 md:grid-cols-3">
               {related.map((p, i) => (
                 <PostCard key={p.slug} post={p} index={i} />
               ))}

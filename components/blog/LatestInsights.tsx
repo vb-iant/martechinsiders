@@ -1,6 +1,6 @@
 // Homepage "Insider Insights" panel — a simplified take on the blog index
 // (components/blog/BlogIndexContent.tsx + PostCard.tsx): the three latest
-// posts as title, excerpt and author only (no tag pill, no date), with a
+// posts as title, author and excerpt only (no tag pill, no date), with a
 // link through to /blog. Server component: reads content/blog at build
 // time, so a new post appears here on the next deploy.
 
@@ -22,22 +22,25 @@ export function LatestInsights({ count = 3 }: { count?: number }) {
           [ ideas ]
         </span>
         <h2 className="font-display text-[1.8rem] font-semibold sm:text-[2.1rem]">Insider Insights</h2>
-        <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-x-10 md:grid-cols-3">
           {posts.map((post, i) => (
-            <div key={post.slug} className={`flex flex-col border-t-4 pt-6 ${BORDER[i % BORDER.length]}`}>
+            // Title, byline, excerpt, read more: four rows shared via subgrid so
+            // bylines and Read more links line up across the row.
+            <div
+              key={post.slug}
+              className={`row-span-4 mb-10 grid grid-rows-subgrid gap-y-0 border-t-4 last:mb-0 md:mb-0 pt-6 ${BORDER[i % BORDER.length]}`}
+            >
               <h3 className="mb-3 font-display text-[1.2rem] font-semibold leading-snug">
                 <Link href={`/blog/${post.slug}`} className="hover:text-cobalt">
                   {post.title}
                 </Link>
               </h3>
-              {post.excerpt && (
-                <p className="mb-5 text-[1.02rem] leading-relaxed text-muted">{post.excerpt}</p>
-              )}
-              <div className="mt-auto">
-                <div className="font-mono text-[0.78rem] text-muted">
-                  <AuthorByline author={post.author} />
-                </div>
-                <ReadMore slug={post.slug} title={post.title} className="mt-4" />
+              <div className="mb-4 font-mono text-[0.78rem] text-muted">
+                <AuthorByline author={post.author} />
+              </div>
+              <p className="mb-5 text-[1.02rem] leading-relaxed text-muted">{post.excerpt}</p>
+              <div>
+                <ReadMore slug={post.slug} title={post.title} />
               </div>
             </div>
           ))}

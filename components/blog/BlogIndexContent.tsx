@@ -114,7 +114,7 @@ export function BlogIndexContent({
         {pagePosts.length === 0 ? (
           <p className="text-muted">No posts found for this tag yet.</p>
         ) : (
-          <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-3">
+          <div className="-mb-14 grid grid-cols-1 gap-x-10 md:grid-cols-3">
             {pagePosts.map((post, i) => (
               <PostCard key={post.slug} post={post} index={i} />
             ))}

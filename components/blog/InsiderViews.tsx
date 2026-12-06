@@ -43,46 +43,50 @@ export function InsiderViews({ perAuthor = 1 }: { perAuthor?: number }) {
           [ insider views ]
         </span>
         <h2 className="font-display text-[1.8rem] font-semibold sm:text-[2.1rem]">Two sides of the table</h2>
-        <div className="mt-12 grid grid-cols-1 gap-14 md:grid-cols-2 md:gap-16">
-          {columns.map((c) => (
-            <div key={c.slug} className={`flex flex-col border-t-4 pt-6 ${c.border}`}>
-              <div className="mb-4 flex items-center gap-4">
-                <AuthorAvatar author={c.author} size={56} />
-                <div>
-                  <h3 className="font-display text-[1.3rem] font-semibold leading-tight">{c.label}</h3>
-                  <span className="font-mono text-[0.78rem] tracking-wide text-muted">
-                    {c.author!.name} · {c.author!.role}
+        {/* Each column spans six rows shared via subgrid (header, standfirst,
+            title, excerpt, read more, archive link) so the two columns line up
+            whatever the title and excerpt lengths. */}
+        <div className="mt-12 grid grid-cols-1 gap-x-16 md:grid-cols-2">
+          {columns.map((c) => {
+            const post = c.posts[0];
+            return (
+              <div key={c.slug} className={`row-span-6 mb-14 grid grid-rows-subgrid gap-y-0 border-t-4 last:mb-0 md:mb-0 pt-6 ${c.border}`}>
+                <div className="mb-4 flex items-center gap-4">
+                  <AuthorAvatar author={c.author} size={56} />
+                  <div>
+                    <h3 className="font-display text-[1.3rem] font-semibold leading-tight">{c.label}</h3>
+                    <span className="font-mono text-[0.78rem] tracking-wide text-muted">
+                      {c.author!.name} · {c.author!.role}
+                    </span>
+                  </div>
+                </div>
+                <p className="mb-6 text-[1.02rem] text-muted">{c.standfirst}</p>
+                <div className="border-t border-hairline pt-6">
+                  <span className="mb-1.5 block font-mono text-[0.74rem] tracking-wide text-muted">
+                    {formatPostDate(post.date)}
                   </span>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="font-display text-[1.12rem] font-semibold leading-snug hover:text-cobalt"
+                  >
+                    {post.title}
+                  </Link>
+                </div>
+                <p className="mt-3 text-[1.02rem] leading-relaxed text-muted">{post.excerpt}</p>
+                <div className="border-b border-hairline pb-6 pt-4">
+                  <ReadMore slug={post.slug} title={post.title} />
+                </div>
+                <div>
+                  <Link
+                    href={`/blog/author/${c.slug}`}
+                    className="mt-6 inline-block font-mono text-[0.8rem] tracking-wide text-cobalt hover:underline"
+                  >
+                    More from {c.author!.name.split(" ")[0]} →
+                  </Link>
                 </div>
               </div>
-              <p className="mb-6 text-[1.02rem] text-muted">{c.standfirst}</p>
-              <ul className="flex flex-1 flex-col border-t border-hairline">
-                {c.posts.map((post) => (
-                  <li key={post.slug} className="flex-1 border-b border-hairline py-6">
-                    <span className="mb-1.5 block font-mono text-[0.74rem] tracking-wide text-muted">
-                      {formatPostDate(post.date)}
-                    </span>
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      className="font-display text-[1.12rem] font-semibold leading-snug hover:text-cobalt"
-                    >
-                      {post.title}
-                    </Link>
-                    {post.excerpt && (
-                      <p className="mt-3 text-[1.02rem] leading-relaxed text-muted">{post.excerpt}</p>
-                    )}
-                    <ReadMore slug={post.slug} title={post.title} className="mt-4" />
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href={`/blog/author/${c.slug}`}
-                className="mt-6 inline-block font-mono text-[0.8rem] tracking-wide text-cobalt hover:underline"
-              >
-                More from {c.author!.name.split(" ")[0]} →
-              </Link>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
