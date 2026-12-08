@@ -98,11 +98,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* INSIDER INSIGHTS — latest blog posts */}
-      <LatestInsights />
-
       {/* MEET THE INSIDERS — summary of the About page */}
       <MeetTheInsiders />
+
+      {/* INSIDER INSIGHTS — latest blog posts */}
+      <LatestInsights />
 
       {/* CONTACT */}
       <LetsTalk />
