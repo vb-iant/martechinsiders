@@ -36,6 +36,10 @@ export function pageMetadata({
   return {
     title,
     description,
+    // Canonical URL (resolved against metadataBase in the root layout).
+    // Query strings such as ?ref=, ?utm_* and ?tag= are never part of it, so
+    // tagged inbound links consolidate onto the clean URL in Search Console.
+    alternates: { canonical: path },
     openGraph: {
       title,
       description,

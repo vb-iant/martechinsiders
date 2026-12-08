@@ -7,12 +7,21 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { BlogIndexContent } from "@/components/blog/BlogIndexContent";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Blog | Martech Insiders",
-  description:
-    "Independent perspective on martech, CMS and DXP strategy from the Martech Insiders team.",
-  path: "/blog",
-});
+// Each paginated page is its own canonical URL (Google's guidance for
+// pagination), rather than all pointing back at /blog.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ pageNum: string }>;
+}): Promise<Metadata> {
+  const { pageNum } = await params;
+  return pageMetadata({
+    title: `Blog – page ${pageNum} | Martech Insiders`,
+    description:
+      "Independent perspective on martech, CMS and DXP strategy from the Martech Insiders team.",
+    path: `/blog/page/${pageNum}`,
+  });
+}
 
 export default async function BlogIndexPagedPage({
   params,
