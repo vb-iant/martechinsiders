@@ -69,7 +69,7 @@ export default function Contact() {
             <p className="mb-[26px] text-[1.1rem] text-paper/85">
               Prefer email or LinkedIn? Here&rsquo;s how to find us.
             </p>
-            <div className="font-mono text-[0.9rem]">
+            <div className="font-mono text-[0.9rem] [overflow-wrap:anywhere]">
               <div className="mb-[10px]">
                 Email:{" "}
                 <a href="mailto:hello@martechinsiders.com" className="font-semibold text-paper underline">

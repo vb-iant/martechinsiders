@@ -2,7 +2,6 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LetsTalk } from "@/components/LetsTalk";
 import { LatestInsights } from "@/components/blog/LatestInsights";
-import { OurInsiders, InsiderCircle } from "@/components/Insiders";
 
 const TAG = "font-mono text-[0.82rem] tracking-wide text-accent inline-block mb-5";
 
@@ -100,12 +99,6 @@ export default function Home() {
 
       {/* INSIDER INSIGHTS — latest blog posts */}
       <LatestInsights />
-
-      {/* ABOUT US / TEAM */}
-      <OurInsiders />
-
-      {/* INSIDER CIRCLE — advisors & partners */}
-      <InsiderCircle />
 
       {/* CONTACT */}
       <LetsTalk />

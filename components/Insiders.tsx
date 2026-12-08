@@ -1,7 +1,6 @@
-// "Our Insiders" (core team) and "The Insider Circle" (advisors and
-// partners) panels. Shared by the homepage and the About page (/about) so
-// the two stay identical while both carry them; once /about launches the
-// homepage copies can simply be removed.
+// "Our Insiders" (core team) and "The Insider Circle" (advisors, partners
+// and community) panels for the About page (/about, "Team" in the nav).
+// Moved here from the homepage in Dec 2026.
 
 const TAG = "font-mono text-[0.82rem] tracking-wide text-accent inline-block mb-5";
 
@@ -73,7 +72,6 @@ export const circle = [
     media: { type: "logo" as const, src: "/circle/rockstar-cmo.webp" },
     bio: "Ian\u2019s B2B marketing podcast. Since 2020, its guests have shared their marketing street knowledge, and they\u2019re part of our extended community: CMOs, founders and marketing leaders who\u2019ve been there too.",
     link: { href: "https://rockstarcmo.com", label: "Listen at rockstarcmo.com →" },
-    extendedOnly: true,
   },
 ];
 
@@ -128,22 +126,17 @@ export function OurInsiders() {
   );
 }
 
-// `extended` adds the community entries (e.g. the Rockstar CMO podcast) and
-// widens the intro to match. The About page uses it; the homepage doesn't.
-export function InsiderCircle({ extended = false }: { extended?: boolean } = {}) {
-  const entries = circle.filter((c) => extended || !("extendedOnly" in c && c.extendedOnly));
+export function InsiderCircle() {
   return (
     <section className="border-t border-hairline">
       <div className="mx-auto max-w-[1180px] px-8 py-24">
-        <Eyebrow>{extended ? "[ advisors, partners & community ]" : "[ partners & advisors ]"}</Eyebrow>
+        <Eyebrow>[ advisors, partners &amp; community ]</Eyebrow>
         <h2 className="font-display text-[1.8rem] font-semibold sm:text-[2.1rem]">The Insider Circle</h2>
         <p className="mt-4 max-w-[640px] text-[1.05rem] text-muted">
-          {extended
-            ? "The advisors, partners and wider community we work alongside."
-            : "The advisors and partners we work alongside."}
+          The advisors, partners and wider community we work alongside.
         </p>
         <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3">
-          {entries.map((c) => (
+          {circle.map((c) => (
             <div key={c.name} className="border-t-[3px] border-hairline pt-7">
               <div className="mb-[22px] flex h-[96px] items-center">
                 {c.media.type === "photo" ? (

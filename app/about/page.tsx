@@ -6,19 +6,13 @@ import { LetsTalk } from "@/components/LetsTalk";
 import { OurInsiders, InsiderCircle } from "@/components/Insiders";
 import { InsiderViews } from "@/components/blog/InsiderViews";
 
-// Hidden pending approval: not linked from the header, footer or homepage,
-// and kept out of search results. To launch, remove `robots` below, add a
-// header/footer link, and drop the team and circle panels from app/page.tsx.
-export const metadata: Metadata = {
-  ...pageMetadata({
-    title: "About us | Martech Insiders",
-    description:
-      "Meet the Martech Insiders: a former Gartner analyst, a 4x CMO and a martech sales leader who have been the analyst, the vendor and the buyer.",
-    path: "/about",
-    image: "/about/opengraph-image",
-  }),
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "About us | Martech Insiders",
+  description:
+    "Meet the Martech Insiders: a former Gartner analyst, a 4x CMO and a martech sales leader who have been the analyst, the vendor and the buyer.",
+  path: "/about",
+  image: "/about/opengraph-image",
+});
 
 const TAG = "font-mono text-[0.82rem] tracking-wide text-accent inline-block mb-5";
 const BUTTON =
@@ -87,7 +81,7 @@ export default function AboutPage() {
       </section>
 
       {/* INSIDER CIRCLE — advisors & partners */}
-      <InsiderCircle extended />
+      <InsiderCircle />
 
       {/* CONTACT */}
       <LetsTalk

@@ -17,7 +17,7 @@ export function SiteFooter() {
         </div>
         <div>
           <h3 className="mb-4 font-display text-[1.05rem] font-bold">Get in touch</h3>
-          <div className="mb-[26px] font-mono text-[0.9rem]">
+          <div className="mb-[26px] font-mono text-[0.9rem] [overflow-wrap:anywhere]">
             <div className="mb-[10px]">
               Email:{" "}
               <a href="mailto:hello@martechinsiders.com" className="text-accent">
