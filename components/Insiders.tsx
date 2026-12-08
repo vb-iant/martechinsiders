@@ -1,6 +1,6 @@
 // "Our Insiders" (core team) and "The Insider Circle" (advisors, partners
-// and community) panels for the About page (/about, "Team" in the nav).
-// Moved here from the homepage in Dec 2026.
+// and community) panels for the About page (/about, "Team" in the nav),
+// plus MeetTheInsiders, the homepage summary strip that points to it.
 
 const TAG = "font-mono text-[0.82rem] tracking-wide text-accent inline-block mb-5";
 
@@ -171,6 +171,53 @@ export function InsiderCircle() {
             </div>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+// Homepage summary of the About page: short pitch and a "Meet the team"
+// button on the left, the three team headshots (name + badge) on the right,
+// each linking through to /about.
+export function MeetTheInsiders() {
+  return (
+    <section className="border-t border-hairline">
+      <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-14 px-8 py-24 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
+        <div>
+          <Eyebrow>[ the team ]</Eyebrow>
+          <h2 className="mb-5 font-display text-[1.8rem] font-semibold sm:text-[2.1rem]">Meet the Insiders</h2>
+          <p className="max-w-[52ch] text-[1.1rem] text-muted">
+            A former Gartner analyst, a 4x CMO and a martech sales leader. Between us, we&rsquo;ve been the
+            analyst, the vendor and the buyer, and we&rsquo;re backed by a circle of advisors and partners.
+          </p>
+          <a
+            href="/about"
+            className="mt-9 inline-block bg-void px-[26px] py-4 font-mono text-[0.88rem] tracking-wide text-paper transition-colors hover:bg-accent"
+          >
+            Meet the team →
+          </a>
+        </div>
+        <ul className="grid grid-cols-3 gap-4 sm:gap-8">
+          {team.map((m) => (
+            <li key={m.name}>
+              <a href="/about" className="group block">
+                <img
+                  src={m.photo}
+                  alt=""
+                  width={160}
+                  height={160}
+                  className="mb-4 aspect-square w-full max-w-[160px] border-[1.5px] border-accent object-cover"
+                />
+                <span className="block font-display text-[0.98rem] font-semibold leading-tight group-hover:text-cobalt sm:text-[1.1rem]">
+                  {m.name}
+                </span>
+                <span className="mt-1.5 block font-mono text-[0.64rem] tracking-wide text-cobalt sm:text-[0.74rem]">
+                  {m.badge}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

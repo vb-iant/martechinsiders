@@ -2,6 +2,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LetsTalk } from "@/components/LetsTalk";
 import { LatestInsights } from "@/components/blog/LatestInsights";
+import { MeetTheInsiders } from "@/components/Insiders";
 
 const TAG = "font-mono text-[0.82rem] tracking-wide text-accent inline-block mb-5";
 
@@ -99,6 +100,9 @@ export default function Home() {
 
       {/* INSIDER INSIGHTS — latest blog posts */}
       <LatestInsights />
+
+      {/* MEET THE INSIDERS — summary of the About page */}
+      <MeetTheInsiders />
 
       {/* CONTACT */}
       <LetsTalk />
