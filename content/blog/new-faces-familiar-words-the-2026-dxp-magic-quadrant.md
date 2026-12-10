@@ -87,7 +87,7 @@ If you need help navigating your positioning in the market please do [get in tou
 
 You can download the report for free via the following vendors:
 
-- [Adobe](https://business.adobe.com/resources/reports/gartner-wave-dxp-2026.html)
+- [Adobe](https://business.adobe.com/resources/reports/gartner-mq-dxp-2026.html)
 - [Contentstack](https://www.contentstack.com/resources/report/digital-experience-platform-leader-gartner-magic-quadrant-2026)
 - [Magnolia](https://www.magnolia-cms.com/library/analyst-reports/gartner-magic-quadrant-for-digital-experience-platforms.html)
 - [Optimizely](https://www.optimizely.com/field-notes/guides/gartner-magic-quadrant-for-digital-experience-platforms)
