@@ -1,6 +1,6 @@
 ---
 title: "Can You Decide What Buyers Ask For?"
-slug: "be-the-hero-of-your-category"
+slug: "can-you-decide-what-buyers-ask-for"
 date: "2026-12-17"
 author: "ian-truscott"
 tags:
