@@ -23,7 +23,9 @@ const ACCENT = [
   { border: "border-t-void", pill: "border-void text-void hover:bg-void hover:text-paper" },
 ];
 
-export function PostCard({ post, index }: { post: PostSummary; index: number }) {
+// `featured` gives the blog index larger, punchier titles; related-post
+// cards on article pages keep the smaller default.
+export function PostCard({ post, index, featured = false }: { post: PostSummary; index: number; featured?: boolean }) {
   const primaryTag = getPrimaryTag(post.tags);
   const accent = ACCENT[index % ACCENT.length];
   const tagAccent = ACCENT[accentIndexForTag(primaryTag?.slug) % ACCENT.length];
@@ -46,7 +48,13 @@ export function PostCard({ post, index }: { post: PostSummary; index: number }) 
           </Link>
         )}
       </div>
-      <h2 className="mb-3 font-display text-[1.15rem] font-semibold leading-snug">
+      <h2
+        className={`mb-3 font-display font-semibold ${
+          featured
+            ? "text-[1.45rem] leading-[1.2] tracking-tight sm:text-[1.6rem]"
+            : "text-[1.15rem] leading-snug"
+        }`}
+      >
         <Link href={`/blog/${post.slug}`} className="hover:text-cobalt">
           {post.title}
         </Link>

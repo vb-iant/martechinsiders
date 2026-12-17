@@ -116,7 +116,7 @@ export function BlogIndexContent({
         ) : (
           <div className="-mb-14 grid grid-cols-1 gap-x-10 md:grid-cols-3">
             {pagePosts.map((post, i) => (
-              <PostCard key={post.slug} post={post} index={i} />
+              <PostCard key={post.slug} post={post} index={i} featured />
             ))}
           </div>
         )}
