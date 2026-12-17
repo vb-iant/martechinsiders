@@ -1,5 +1,5 @@
 ---
-title: "Be the hero of your category"
+title: "Be the Hero of Your Category"
 slug: "be-the-hero-of-your-category"
 date: "2026-12-17"
 author: "ian-truscott"
