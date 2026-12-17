@@ -1,5 +1,5 @@
 ---
-title: "Be the Hero of Your Category"
+title: "Can You Decide What Buyers Ask For?"
 slug: "be-the-hero-of-your-category"
 date: "2026-12-17"
 author: "ian-truscott"
