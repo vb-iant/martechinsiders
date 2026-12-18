@@ -6,7 +6,7 @@
 
 import fs from "fs";
 import path from "path";
-import { getLocalPost } from "@/lib/blog/local-content";
+import { getLocalPost, getLocalPublishedSlugs } from "@/lib/blog/local-content";
 import { getPrimaryTag } from "@/lib/blog/local-tags";
 import { getAuthorBySlug } from "@/lib/blog/local-authors";
 import { normalizeAuthors } from "@/lib/storage/schema";
@@ -16,6 +16,13 @@ import { martechInsidersOgConfig } from "@/lib/og/martechinsiders-config";
 
 export const size = ogSize;
 export const contentType = ogContentType;
+
+// Pre-render every post's card at build time. Rendered on demand, the
+// Vercel function can't read content/blog or app/globals.css (they aren't
+// traced into the bundle), so every post fell back to the generic card.
+export function generateStaticParams() {
+  return getLocalPublishedSlugs().map((slug) => ({ slug }));
+}
 
 const EXT_CONTENT_TYPES: Record<string, string> = {
   ".png": "image/png",
