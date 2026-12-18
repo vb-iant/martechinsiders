@@ -60,7 +60,7 @@ Drift was then merged into Salesloft by its investors, and Salesloft was later m
 
 ## Not every category story is the buyer's story
 
-There's a second risk here, and the CMS world has lived it twice. DXP and MACH were category stories, but vendors, analysts, and SIs told them to each other.
+There's a second risk here, and the CMS world has lived it twice. DXP and MACH were category stories that only vendors, analysts, and consultants told each other.
 
 In all my years working on client advisory or on the buyer's side as a CMO or leader, I never once heard a client or a colleague ask for a "DXP." They asked for a modern-looking website they could manage themselves.
 
