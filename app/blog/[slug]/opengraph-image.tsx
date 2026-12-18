@@ -1,14 +1,17 @@
 // OG image for a single post. Respects ogImageSource/featuredImage —
 // "featured" serves the featured image directly, anything else
-// (including unset, which defaults to "generated") generates a card via
-// renderOgImage. Ported from mediasurface's reference implementation
+// (including unset, which defaults to "generated") generates a dark
+// post card via renderPostOgImage (lib/og/post-card.tsx). Ported from mediasurface's reference implementation
 // (src/app/blog/[slug]/opengraph-image.tsx).
 
 import fs from "fs";
 import path from "path";
 import { getLocalPost } from "@/lib/blog/local-content";
-import { getPrimaryTag, accentIndexForTag } from "@/lib/blog/local-tags";
+import { getPrimaryTag } from "@/lib/blog/local-tags";
+import { getAuthorBySlug } from "@/lib/blog/local-authors";
+import { normalizeAuthors } from "@/lib/storage/schema";
 import { renderOgImage, ogSize, ogContentType } from "@/lib/og/render";
+import { renderPostOgImage } from "@/lib/og/post-card";
 import { martechInsidersOgConfig } from "@/lib/og/martechinsiders-config";
 
 export const size = ogSize;
@@ -44,9 +47,14 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   }
 
   const primaryTag = getPrimaryTag(post.tags);
-  return renderOgImage(martechInsidersOgConfig, {
-    eyebrow: primaryTag?.name ?? "Martech Insiders",
+  const authors = normalizeAuthors(post.author)
+    .map((slug) => getAuthorBySlug(slug))
+    .filter((a): a is NonNullable<typeof a> => a !== null);
+  return renderPostOgImage(martechInsidersOgConfig, {
     title: post.title,
-    accentIndex: accentIndexForTag(primaryTag?.slug),
+    category: primaryTag?.name,
+    date: post.date,
+    authorNames: authors.map((a) => a.name),
+    avatar: authors[0]?.avatar,
   });
 }
